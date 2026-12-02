@@ -1,6 +1,6 @@
 # First Affiliated Hospital cohort subset
 
-This authorized release contains paired IVUS images and expert lipid-plaque masks from the First Affiliated Hospital (FAH). The repository contains selected frames from ten cases. A separate NRRD archive contains the complete pullbacks of three of these cases.
+This repository contains paired IVUS images and expert lipid-plaque masks from ten First Affiliated Hospital (FAH) cases. A separate NRRD archive contains the complete pullbacks of three of these cases.
 
 ## Paired frames in the repository
 
@@ -20,7 +20,7 @@ The files under `FAH/{train,val,test}/case_NNN/` are indexed by `data_splits.jso
 
 ## Complete NRRD pullbacks
 
-The GitHub Release asset is `fah-nrrd-subset.zip` (379,822,030 bytes). The smallest compressed source image within each of the three released splits was selected. Each case directory contains the original `image.nrrd` and its aligned `plaque.seg.nrrd`. The image files are byte-identical to their source volumes, including the scanner frame counter. The segmentation headers use a generic segment identifier and label name. The label values, frame order and spatial geometry are preserved.
+The archive `fah-nrrd-subset.zip` (379,822,030 bytes) has not been published in this repository's GitHub Releases. The smallest compressed source image within each of the three splits was selected. Each case directory contains the original `image.nrrd` and its aligned `plaque.seg.nrrd`. The image files are byte-identical to their source volumes, including the scanner frame counter. The segmentation headers use a generic segment identifier and label name. The label values, frame order and spatial geometry are preserved.
 
 | Split | Case | Frames | Frames with a plaque label |
 | --- | --- | ---: | ---: |
@@ -31,7 +31,7 @@ The GitHub Release asset is `fah-nrrd-subset.zip` (379,822,030 bytes). The small
 
 Each NRRD includes every frame in its source pullback. A zero mask indicates that the frame contains no foreground label in the supplied annotation. Clinical plaque absence on those frames has not been established.
 
-Place the archive in the repository root and run:
+If you have authorized access to the archive, place it in the repository root and run:
 
 ```bash
 unzip fah-nrrd-subset.zip -d data

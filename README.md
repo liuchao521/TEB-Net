@@ -1,12 +1,25 @@
 # TEB-Net for IVUS lipid-plaque segmentation
 
-This repository contains the reconstructed four-stage TEB-Net used in the reviewer response, its training and evaluation code, and a cohort subset from the First Affiliated Hospital (FAH). The repository includes **20 paired IVUS frames and plaque masks from 10 de-identified cases**. A separate release asset, `fah-nrrd-subset.zip`, contains the complete NRRD pullbacks and segmentations for three of those cases (3,408 frames). The split is fixed at case level. See the [data and extraction instructions](data/README.md#complete-nrrd-pullbacks).
+TEB-Net is a four-stage neural network for segmenting lipid plaques in intravascular ultrasound (IVUS) images. This repository contains the reconstructed model, training and evaluation scripts, and preprocessing and analysis code used in the study.
+
+The included First Affiliated Hospital (FAH) subset contains **20 paired IVUS frames and plaque masks from 10 de-identified cases**, with fixed case-level training, validation, and test splits. See the [data documentation](data/README.md) for sampling, preprocessing, and file formats.
+
+## What you can run
+
+| Task | Required inputs |
+| --- | --- |
+| Train and evaluate the CPU example | Included FAH frames, masks, and split |
+| Redraw Figures 6 and 7 | Included evaluation record |
+| Train with the study's CUDA configuration | Included FAH subset or a compatible case-level split |
+| Repeat epoch-24 inference and checkpoint-based analyses | Separately obtained epoch-24 weights |
 
 ## Install and run
 
-Run the following commands from the repository root. The CPU workflow was tested with Python 3.13 and PyTorch 2.11 on macOS.
+Clone the repository and run the following commands in a Bash shell. The CPU workflow was tested with Python 3.13 and PyTorch 2.11 on macOS.
 
 ```bash
+git clone https://github.com/liuchao521/TEB-Net-GitHub.git
+cd TEB-Net-GitHub
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -30,7 +43,10 @@ Outputs include PNG and SVG figures, full-frame confusion counts, case-level sco
 
 ## Weights and inference
 
-The separate release asset is `teb-net-b0-fah-epoch24.pth` (234,738,654 bytes). It contains the FP32 segmentation state dictionary for B0 trained on FAH. Its SHA-256 is `8699274084d319d4f5d69cda859f637e35b46031a79034d164aef6a66bfe445e`. The source Lightning checkpoint SHA-256 is `a18ceec444712220a7b3926be7e1ec684dadf008e91d3c37d74208e92cfb7dd1`. Put the asset in `weights/` to repeat inference.
+The epoch-24 checkpoint is required for the command below. It has not been published in this repository's [GitHub Releases](https://github.com/liuchao521/TEB-Net-GitHub/releases). If you have access to the FP32 B0 segmentation state dictionary, place it at `weights/teb-net-b0-fah-epoch24.pth`.
+
+- State dictionary size is 234,738,654 bytes. SHA-256 is `8699274084d319d4f5d69cda859f637e35b46031a79034d164aef6a66bfe445e`.
+- Source Lightning checkpoint SHA-256 is `a18ceec444712220a7b3926be7e1ec684dadf008e91d3c37d74208e92cfb7dd1`.
 
 ```bash
 python scripts/teb_revision.py evaluate --config configs/base_config.yaml \
@@ -78,8 +94,14 @@ python scripts/run_teb_revision_matrix.py --base configs/base_config.yaml \
 
 The frozen gate-region and branch-intervention scripts use CUDA. The file `evaluation_records/fah_gate_samples.json` selects all eight public test frames and binds them to their split and weights. Supply this file to commands requiring `--samples`. For a `--reference` comparison, use an evaluation generated with the same source, device, checkpoint and config.
 
-## Data and terms
+## Data availability
 
-The case sampling, image format, overlay removal and split counts are described in the [data notes](data/README.md).
+The paired 2-D NumPy images and masks are in [data/FAH](data/FAH), and the case-level split is in [data/data_splits.json](data/data_splits.json). The complete NRRD pullbacks and segmentation volumes for three FAH cases require a separate archive, `fah-nrrd-subset.zip`, which has not been published in this repository's GitHub Releases. If you have authorized access to the archive, follow the [extraction instructions](data/README.md#complete-nrrd-pullbacks).
 
-The research project's stated terms limit the authors’ code to academic, noncommercial research. Third-party implementations and dependencies retain their upstream licenses. See the [component notices](third_party/README.md).
+## License
+
+The authors' code is available for academic, noncommercial research under the [project terms](LICENSE.txt). Third-party components retain their upstream licenses, listed in the [third-party notices](third_party/README.md). Consult the applicable permissions for reuse or redistribution of the FAH data and model weights.
+
+## Reporting issues
+
+For a reproducibility issue, include the command, configuration, Python and PyTorch versions, device, and relevant error output. Omit patient data and identifying information. [GitHub Issues](https://github.com/liuchao521/TEB-Net-GitHub/issues)
