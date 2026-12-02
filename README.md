@@ -77,30 +77,6 @@ python scripts/train_teb.py --config configs/base_config.yaml --check-only
 python scripts/train_teb.py --config configs/base_config.yaml --run-tag fah_run
 ```
 
-## Reproduce the reviewer analyses
-
-| Reviewer topic | Implementation and command |
-| --- | --- |
-| TBM and the encoder | `python scripts/check_tbm_shapes.py` reproduces the Tensor/LayerNorm, central and radial difference, product and residual steps at all four manuscript sizes. `python scripts/teb_revision.py architecture` exports the stage depths, shapes, attention settings and parameter counts. |
-| Feature diversity | `scripts/teb_revision.py diagnostics` computes pairwise linear CKA on matched spatial positions before fusion and reports case-level gate summaries. Select the first block in each stage using `--block stages.0.0` through `stages.3.0`. |
-| Gate behavior | `scripts/teb_gate_regions.py` measures boundary contrast and speckle effects. `scripts/teb_gate_perturbations.py` measures responses to noise, blur and sector shadow. |
-| Branch contributions | `scripts/evaluate_teb_single_routes.py` and `scripts/teb_fixed_checkpoint_ablation.py` intervene on one frozen checkpoint. The architecture variants in `src/models/TEB_Net/teb_net_reconstructed.py` support separately retrained comparisons. |
-| Loss and parameter sensitivity | `scripts/run_teb_revision_matrix.py` specifies the branch, fusion, TBM and URM controls and the BCE/Dice, boundary, distance and Focal Tversky parameter comparisons. `src/utils/metrics.py` defines the loss functions. |
-| Efficiency and resolution | `scripts/teb_revision.py benchmark` measures forward latency, FPS and peak CUDA memory. `--flops` reports supported operators and omissions. For a resolution comparison, use `evaluate --internal-size 256`, `384` or `512` on the same checkpoint and annotation grid. |
-| Optional pretraining | `scripts/pretrain_teb.py` supports masked reconstruction using training images only. The separate epoch-24 asset is a supervised segmentation checkpoint. |
-
-The commands below compute stage-four CKA for the epoch-24 checkpoint and prepare the 24 experimental configurations. Use `--internal-only` when running the matrix on the public FAH cohort.
-
-```bash
-python scripts/teb_revision.py diagnostics --config configs/base_config.yaml \
-  --checkpoint weights/teb-net-b0-fah-epoch24.pth --device cpu --split test \
-  --block stages.3.0 --frames-per-patient 8 --positions-per-frame 64 --output-dir outputs/cka_stage4
-python scripts/run_teb_revision_matrix.py --base configs/base_config.yaml \
-  --output outputs/matrix --prepare-only
-```
-
-The frozen gate-region and branch-intervention scripts use CUDA. The file `evaluation_records/fah_gate_samples.json` selects all eight public test frames and binds them to their split and weights. Supply this file to commands requiring `--samples`. For a `--reference` comparison, use an evaluation generated with the same source, device, checkpoint and config.
-
 ## Data availability
 
 The paired 2-D NumPy images and masks are in [data/FAH](data/FAH), and the case-level split is in [data/data_splits.json](data/data_splits.json). The complete NRRD pullbacks and segmentation volumes for three FAH cases require a separate archive, `fah-nrrd-subset.zip`, which has not been published in this repository's GitHub Releases. If you have authorized access to the archive, follow the [extraction instructions](data/README.md#complete-nrrd-pullbacks).
