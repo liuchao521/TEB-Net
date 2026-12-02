@@ -1,19 +1,22 @@
 # TEB-Net for IVUS lipid-plaque segmentation
 
-TEB-Net is a four-stage neural network for segmenting lipid plaques in intravascular ultrasound (IVUS) images. This repository contains the reconstructed model, training and evaluation scripts, and preprocessing and analysis code used in the study.
+PyTorch implementation of TEB-Net, a four-stage network for lipid-plaque segmentation in intravascular ultrasound (IVUS) images. The reconstructed model combines difference-based feature processing in the TBM with uncertainty-guided refinement in the URM.
 
 The included First Affiliated Hospital (FAH) subset contains **20 paired IVUS frames and plaque masks from 10 de-identified cases**, with fixed case-level training, validation, and test splits. See the [data documentation](data/README.md) for sampling, preprocessing, and file formats.
 
-## What you can run
+## Repository layout
 
-| Task | Required inputs |
-| --- | --- |
-| Train and evaluate the CPU example | Included FAH frames, masks, and split |
-| Redraw Figures 6 and 7 | Included evaluation record |
-| Train with the study's CUDA configuration | Included FAH subset or a compatible case-level split |
-| Repeat epoch-24 inference and checkpoint-based analyses | Separately obtained epoch-24 weights |
+```text
+.
+├── configs/             # Study and CPU example configurations
+├── data/                # FAH sample frames, masks, and case-level splits
+├── evaluation_records/  # Saved evaluation and gate-analysis inputs
+├── scripts/             # Training, evaluation, and figure commands
+├── src/models/TEB_Net/  # TEB-Net implementations
+└── third_party/         # Upstream license notices
+```
 
-## Install and run
+## Installation and CPU quick start
 
 Clone the repository and run the following commands in a Bash shell. The CPU workflow was tested with Python 3.13 and PyTorch 2.11 on macOS.
 
@@ -28,7 +31,7 @@ bash scripts/run_cpu.sh
 
 The CPU workflow trains all 58,609,462 parameters for one epoch on the eight training frames, validates on four frames, reloads the checkpoint and evaluates the eight held-out frames. It uses a 64 × 64 internal input for CPU speed and resizes logits to the 512 × 512 annotation grid. Each run writes a checkpoint under `checkpoints/` and Figure 6, Figure 7 and their source tables under `outputs/cpu_*/figures/`. The manuscript configuration uses a 512 × 512 internal input.
 
-## Redraw Figures 6 and 7
+## Reproduce Figures 6 and 7
 
 The included inference record was computed on the eight released test frames at **512 × 512** with the FAH B0 epoch-24 weights. These figures can be redrawn on CPU without downloading weights or training. Use a new output directory for each run.
 
@@ -37,7 +40,11 @@ python scripts/process_teb_figure_data.py --evaluation evaluation_records/fah_ep
   --split test --output-dir outputs/epoch24_figures
 ```
 
-Figure 6 shows the distribution of case means. First threshold the full probability map at 0.5 and compute Dice on each positive frame. Average frames within a case and give each case equal weight. Figure 7A applies the same averaging to Dice, IoU, precision, recall and specificity. Figure 7B pools 512 uniformly sampled pixels per frame, sampled without replacement using NumPy seed 42. PR and average precision (AP) use the continuous scores. On this particular **four-case subset**, case-macro Dice is **0.5745** and sampled pixel AP is **0.5328**.
+| Evaluation split | Cases | Frames | Case-macro Dice | Sampled pixel AP |
+| --- | ---: | ---: | ---: | ---: |
+| Included FAH test subset | 4 | 8 | 0.5745 | 0.5328 |
+
+Figure 6 shows the distribution of case means. At a threshold of 0.5, Dice is computed per positive frame, averaged within each case, and then averaged with equal weight across cases. Figure 7A applies the same aggregation to Dice, IoU, precision, recall, and specificity. Figure 7B uses continuous scores from 512 pixels sampled uniformly without replacement per frame with NumPy seed 42.
 
 Outputs include PNG and SVG figures, full-frame confusion counts, case-level scores, summary metrics, PR coordinates and provenance hashes. To start from your own probability maps, pass `--maps frames.csv` in place of `--evaluation`. Supply columns `split,site_id,subject_id,frame_idx,mask,prob_TEB-Net`, adding one `prob_<model>` column per model. Use CSV-relative paths to aligned 2-D binary masks and floating-point sigmoid probabilities and keep frames in split order. The optional `--verify-manuscript` checks the original FAH split, checkpoint and full training-set score when the full historical inputs are available.
 
@@ -56,7 +63,7 @@ python scripts/teb_revision.py evaluate --config configs/base_config.yaml \
 
 The epoch-24 archive gives **0.7594** training case-macro Dice (25 cases, 2,556 positive frames) and **0.5739** independent test case-macro Dice (7 cases, 884 positive frames). The reviewer response quotes **0.7568**. This repository identifies the available checkpoint by hash and reports its measured values. The figures in this release use the four held-out cases listed in the public split.
 
-## CUDA training and data
+## CUDA training
 
 `configs/base_config.yaml` carries the manuscript settings for 512 × 512 FP32 training, with one GPU, batch size 8, AdamW, a cosine schedule and up to 100 epochs. The split path points to the FAH subset by default. For an authorized larger cohort, provide a case-disjoint split file with the same row schema. The underlying three-site cohort preparation script, `scripts/prepare_teb_data.py`, takes source NRRD pairs from all three sites and the existing FAH positive-frame index. The published FAH frames are already preprocessed.
 
@@ -98,7 +105,7 @@ The frozen gate-region and branch-intervention scripts use CUDA. The file `evalu
 
 The paired 2-D NumPy images and masks are in [data/FAH](data/FAH), and the case-level split is in [data/data_splits.json](data/data_splits.json). The complete NRRD pullbacks and segmentation volumes for three FAH cases require a separate archive, `fah-nrrd-subset.zip`, which has not been published in this repository's GitHub Releases. If you have authorized access to the archive, follow the [extraction instructions](data/README.md#complete-nrrd-pullbacks).
 
-## License
+## Third-party code and license
 
 The authors' code is available for academic, noncommercial research under the [project terms](LICENSE.txt). Third-party components retain their upstream licenses, listed in the [third-party notices](third_party/README.md). Consult the applicable permissions for reuse or redistribution of the FAH data and model weights.
 
