@@ -18,8 +18,8 @@ The included First Affiliated Hospital (FAH) subset contains **20 paired IVUS fr
 Clone the repository and run the following commands in a Bash shell. The CPU workflow was tested with Python 3.13 and PyTorch 2.11 on macOS.
 
 ```bash
-git clone https://github.com/liuchao521/TEB-Net-GitHub.git
-cd TEB-Net-GitHub
+git clone https://github.com/liuchao521/TEB-Net.git
+cd TEB-Net
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -43,7 +43,7 @@ Outputs include PNG and SVG figures, full-frame confusion counts, case-level sco
 
 ## Weights and inference
 
-The epoch-24 checkpoint is required for the command below. It has not been published in this repository's [GitHub Releases](https://github.com/liuchao521/TEB-Net-GitHub/releases). If you have access to the FP32 B0 segmentation state dictionary, place it at `weights/teb-net-b0-fah-epoch24.pth`.
+The epoch-24 checkpoint is required for the command below. It has not been published in this repository's [GitHub Releases](https://github.com/liuchao521/TEB-Net/releases). If you have access to the FP32 B0 segmentation state dictionary, place it at `weights/teb-net-b0-fah-epoch24.pth`.
 
 - State dictionary size is 234,738,654 bytes. SHA-256 is `8699274084d319d4f5d69cda859f637e35b46031a79034d164aef6a66bfe445e`.
 - Source Lightning checkpoint SHA-256 is `a18ceec444712220a7b3926be7e1ec684dadf008e91d3c37d74208e92cfb7dd1`.
@@ -104,4 +104,4 @@ The authors' code is available for academic, noncommercial research under the [p
 
 ## Reporting issues
 
-For a reproducibility issue, include the command, configuration, Python and PyTorch versions, device, and relevant error output. Omit patient data and identifying information. [GitHub Issues](https://github.com/liuchao521/TEB-Net-GitHub/issues)
+For a reproducibility issue, include the command, configuration, Python and PyTorch versions, device, and relevant error output. Omit patient data and identifying information. [GitHub Issues](https://github.com/liuchao521/TEB-Net/issues)
