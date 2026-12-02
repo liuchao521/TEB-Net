@@ -1,0 +1,89 @@
+project_name: IVUS_Lipid_Plaque_Segmentation
+experiment_name: teb_net_fah_only_1x4090_fp32
+data:
+  raw_data_dir: data
+  processed_data_dir: data
+  data_splits_file: data/data_splits.json
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  seed: 42
+preprocessing:
+  image_size:
+  - 512
+  - 512
+  normalize: true
+  clip_range:
+  - 0
+  - 255
+augmentation:
+  train:
+    random_rotation: 20
+    random_scale:
+    - 0.85
+    - 1.15
+    random_brightness: 0.3
+    random_contrast:
+    - 0.7
+    - 1.3
+    gaussian_noise: 0.02
+    elastic_transform: true
+    horizontal_flip: true
+    vertical_flip: true
+    random_gamma:
+    - 0.8
+    - 1.2
+  val:
+    enabled: false
+  test:
+    enabled: false
+training:
+  batch_size: 8
+  num_workers: 4
+  max_epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 1.0e-05
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 0
+  gradient_clip: 1.0
+  mixed_precision: false
+  accumulate_grad_batches: 1
+loss:
+  name: focal_tversky
+  tversky_alpha: 0.3
+  tversky_beta: 0.7
+  focal_tversky_gamma: 1.33
+  smooth: 1.0
+  empty_frame_fp_weight: 0.0
+  focal_tversky_exponent: inverse_gamma
+sampling:
+  strategy: none
+metrics:
+  threshold: 0.5
+early_stopping:
+  monitor: val_dice
+  patience: 30
+  mode: max
+  min_delta: 0.0005
+checkpoint:
+  save_top_k: 3
+  monitor: val_dice
+  mode: max
+  save_last: true
+hardware:
+  gpus: 1
+  accelerator: gpu
+  precision: 32
+  strategy: auto
+  sync_batchnorm: false
+  find_unused_parameters: false
+logging:
+  log_dir: logs
+  use_wandb: false
+  log_every_n_steps: 10
+  save_predictions: false
+model:
+  name: teb_net
+  reconstruction_id: teb_manuscript_pcf_urm_cd_rd_v2
+  internal_size: 512

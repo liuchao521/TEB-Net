@@ -1,0 +1,148 @@
+{
+  "train": [
+    {
+      "patient_id": 1,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/train/case_001/image_01.npy",
+      "mask": "data/FAH/train/case_001/mask_01.npy"
+    },
+    {
+      "patient_id": 1,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/train/case_001/image_02.npy",
+      "mask": "data/FAH/train/case_001/mask_02.npy"
+    },
+    {
+      "patient_id": 2,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/train/case_002/image_01.npy",
+      "mask": "data/FAH/train/case_002/mask_01.npy"
+    },
+    {
+      "patient_id": 2,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/train/case_002/image_02.npy",
+      "mask": "data/FAH/train/case_002/mask_02.npy"
+    },
+    {
+      "patient_id": 3,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/train/case_003/image_01.npy",
+      "mask": "data/FAH/train/case_003/mask_01.npy"
+    },
+    {
+      "patient_id": 3,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/train/case_003/image_02.npy",
+      "mask": "data/FAH/train/case_003/mask_02.npy"
+    },
+    {
+      "patient_id": 4,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/train/case_004/image_01.npy",
+      "mask": "data/FAH/train/case_004/mask_01.npy"
+    },
+    {
+      "patient_id": 4,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/train/case_004/image_02.npy",
+      "mask": "data/FAH/train/case_004/mask_02.npy"
+    }
+  ],
+  "val": [
+    {
+      "patient_id": 5,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/val/case_005/image_01.npy",
+      "mask": "data/FAH/val/case_005/mask_01.npy"
+    },
+    {
+      "patient_id": 5,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/val/case_005/image_02.npy",
+      "mask": "data/FAH/val/case_005/mask_02.npy"
+    },
+    {
+      "patient_id": 6,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/val/case_006/image_01.npy",
+      "mask": "data/FAH/val/case_006/mask_01.npy"
+    },
+    {
+      "patient_id": 6,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/val/case_006/image_02.npy",
+      "mask": "data/FAH/val/case_006/mask_02.npy"
+    }
+  ],
+  "test": [
+    {
+      "patient_id": 7,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/test/case_007/image_01.npy",
+      "mask": "data/FAH/test/case_007/mask_01.npy"
+    },
+    {
+      "patient_id": 7,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/test/case_007/image_02.npy",
+      "mask": "data/FAH/test/case_007/mask_02.npy"
+    },
+    {
+      "patient_id": 8,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/test/case_008/image_01.npy",
+      "mask": "data/FAH/test/case_008/mask_01.npy"
+    },
+    {
+      "patient_id": 8,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/test/case_008/image_02.npy",
+      "mask": "data/FAH/test/case_008/mask_02.npy"
+    },
+    {
+      "patient_id": 9,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/test/case_009/image_01.npy",
+      "mask": "data/FAH/test/case_009/mask_01.npy"
+    },
+    {
+      "patient_id": 9,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/test/case_009/image_02.npy",
+      "mask": "data/FAH/test/case_009/mask_02.npy"
+    },
+    {
+      "patient_id": 10,
+      "hospital": "FAH",
+      "frame_idx": 1,
+      "image": "data/FAH/test/case_010/image_01.npy",
+      "mask": "data/FAH/test/case_010/mask_01.npy"
+    },
+    {
+      "patient_id": 10,
+      "hospital": "FAH",
+      "frame_idx": 2,
+      "image": "data/FAH/test/case_010/image_02.npy",
+      "mask": "data/FAH/test/case_010/mask_02.npy"
+    }
+  ]
+}

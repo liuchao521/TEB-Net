@@ -1,0 +1,42 @@
+{
+  "archive": "fah-nrrd-subset.zip",
+  "archive_sha256": "db7cd746202380ecee2a446074a3b4e91773a255c2d030f7c055c42e23026f12",
+  "cases": [
+    {
+      "case": "case_002",
+      "split": "train",
+      "frames": 1186,
+      "public_frame_indices": [
+        140,
+        326
+      ],
+      "image_sha256": "4ed1c5880ff841c6e750f83f5c562a1b7e6b8ce1054798254791fff805f36c63",
+      "annotated_frames": 150,
+      "mask_sha256": "0fc14a7723ab6116212b2aa2c9478a222161fa492d28c8b720db06ad1f3aef19"
+    },
+    {
+      "case": "case_006",
+      "split": "val",
+      "frames": 1079,
+      "public_frame_indices": [
+        190,
+        603
+      ],
+      "image_sha256": "5be16785c08219ddf6bad0ebf2ac6e675cf2d1b12be731a9e2d2b14b1b62df20",
+      "annotated_frames": 186,
+      "mask_sha256": "8123f29ef0144b1da19b9a55c3e916590d4fc8db714ba1c1796634090aa925b3"
+    },
+    {
+      "case": "case_009",
+      "split": "test",
+      "frames": 1143,
+      "public_frame_indices": [
+        346,
+        417
+      ],
+      "image_sha256": "f0064e0e9c37c0dfb9dd24c64c54f6610a071e43df395a7a420c1a111d668d26",
+      "annotated_frames": 103,
+      "mask_sha256": "e0268115b83d8d2749f5ca2890d58a7e8b83690ced70aaf831289c0b6a2da2b2"
+    }
+  ]
+}
