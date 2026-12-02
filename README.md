@@ -31,23 +31,6 @@ bash scripts/run_cpu.sh
 
 The CPU workflow trains all 58,609,462 parameters for one epoch on the eight training frames, validates on four frames, reloads the checkpoint and evaluates the eight held-out frames. It uses a 64 × 64 internal input for CPU speed and resizes logits to the 512 × 512 annotation grid. Each run writes a checkpoint under `checkpoints/` and evaluation plots and their source tables under `outputs/cpu_*/figures/`. The CUDA training configuration uses a 512 × 512 internal input.
 
-## Plot saved evaluation results
-
-The included inference record was computed on the eight released test frames at **512 × 512** with the FAH B0 epoch-24 weights. The saved record can be used to generate evaluation plots on CPU without training or downloading weights. Use a new output directory for each run.
-
-```bash
-python scripts/process_teb_figure_data.py --evaluation evaluation_records/fah_epoch24_test.json \
-  --split test --output-dir outputs/epoch24_figures
-```
-
-| Evaluation split | Cases | Frames | Case-macro Dice | Sampled pixel AP |
-| --- | ---: | ---: | ---: | ---: |
-| Included FAH test subset | 4 | 8 | 0.5745 | 0.5328 |
-
-Dice is computed per positive frame at a threshold of 0.5, averaged within each case, and then averaged with equal weight across cases. The precision–recall curve and average precision use continuous scores from 512 pixels sampled uniformly without replacement per frame with NumPy seed 42.
-
-Outputs include PNG and SVG figures, full-frame confusion counts, case-level scores, summary metrics, PR coordinates and provenance hashes. To start from your own probability maps, pass `--maps frames.csv` in place of `--evaluation`. Supply columns `split,site_id,subject_id,frame_idx,mask,prob_TEB-Net`, adding one `prob_<model>` column per model. Use CSV-relative paths to aligned 2-D binary masks and floating-point sigmoid probabilities and keep frames in split order.
-
 ## CUDA training
 
 `configs/base_config.yaml` configures 512 × 512 FP32 training, with one GPU, batch size 8, AdamW, a cosine schedule and up to 100 epochs. The split path points to the FAH subset by default. For an authorized larger cohort, provide a case-disjoint split file with the same row schema. The underlying three-site cohort preparation script, `scripts/prepare_teb_data.py`, takes source NRRD pairs from all three sites and the existing FAH positive-frame index. The published FAH frames are already preprocessed.
