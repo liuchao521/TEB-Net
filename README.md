@@ -48,19 +48,6 @@ Dice is computed per positive frame at a threshold of 0.5, averaged within each 
 
 Outputs include PNG and SVG figures, full-frame confusion counts, case-level scores, summary metrics, PR coordinates and provenance hashes. To start from your own probability maps, pass `--maps frames.csv` in place of `--evaluation`. Supply columns `split,site_id,subject_id,frame_idx,mask,prob_TEB-Net`, adding one `prob_<model>` column per model. Use CSV-relative paths to aligned 2-D binary masks and floating-point sigmoid probabilities and keep frames in split order.
 
-## Weights and inference
-
-The epoch-24 checkpoint is required for the command below. It has not been published in this repository's [GitHub Releases](https://github.com/liuchao521/TEB-Net/releases). If you have access to the FP32 B0 segmentation state dictionary, place it at `weights/teb-net-b0-fah-epoch24.pth`.
-
-- State dictionary size is 234,738,654 bytes. SHA-256 is `8699274084d319d4f5d69cda859f637e35b46031a79034d164aef6a66bfe445e`.
-- Source Lightning checkpoint SHA-256 is `a18ceec444712220a7b3926be7e1ec684dadf008e91d3c37d74208e92cfb7dd1`.
-
-```bash
-python scripts/teb_revision.py evaluate --config configs/base_config.yaml \
-  --checkpoint weights/teb-net-b0-fah-epoch24.pth --device cpu --split test \
-  --threshold 0.5 --output outputs/epoch24_test.json
-```
-
 ## CUDA training
 
 `configs/base_config.yaml` configures 512 × 512 FP32 training, with one GPU, batch size 8, AdamW, a cosine schedule and up to 100 epochs. The split path points to the FAH subset by default. For an authorized larger cohort, provide a case-disjoint split file with the same row schema. The underlying three-site cohort preparation script, `scripts/prepare_teb_data.py`, takes source NRRD pairs from all three sites and the existing FAH positive-frame index. The published FAH frames are already preprocessed.
